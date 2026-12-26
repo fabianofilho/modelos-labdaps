@@ -1,0 +1,38 @@
+% Material suplementar: as tabelas e figuras daqui saem numeradas como S1, S2, e assim por diante.
+\clearpage
+\section{Supplementary material}
+
+\setcounter{table}{0}
+\setcounter{figure}{0}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\theHtable}{S\arabic{table}}
+\renewcommand{\theHfigure}{S\arabic{figure}}
+
+\begin{table}[ht]
+\centering\small
+\caption{Definition of the predictors.}
+\label{tab:predictors}
+\begin{tabular}{llll}
+\toprule
+Predictor & Definition & When it was measured & Unit or categories \\
+\midrule
+\falta{nome} & -- & -- & -- \\
+\falta{nome} & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering\small
+\caption{Hyperparameters: search space and chosen value.}
+\label{tab:hyperparameters}
+\begin{tabular}{llll}
+\toprule
+Model & Hyperparameter & Search space & Chosen value \\
+\midrule
+\falta{modelo} & -- & -- & -- \\
+\falta{modelo} & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,220 @@
+% Artigo do LABDAPS: modelo de predição em saúde, relatado pelo TRIPOD+AI.
+%
+% Como usar:
+% 1. \falta{...} marca o que você precisa preencher, e \confira{...}, uma frase pronta que você escolhe ou confirma.
+%    Os dois saem em vermelho no PDF. Antes de submeter, procure por FALTA e CONFIRA: não pode sobrar nenhum.
+% 2. \guia{itens}{texto} é uma orientação, com o número dos itens do TRIPOD+AI. Apague cada uma depois de usar.
+%    Para ver o PDF sem elas, troque \guiastrue por \guiasfalse, logo abaixo.
+% 3. A aba Diretriz do editor confere os mesmos itens, um por um, e guarda o trecho que responde a cada um.
+% 4. As frases em inglês sem marca são as que se repetem nos artigos. Confira se valem para o seu estudo.
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{mathptmx}
+\usepackage[scaled=.9]{helvet}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{setspace}
+\usepackage{lineno}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{pgfplots}
+\usepackage{authblk}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{figures/}}
+\pgfplotsset{compat=1.18}
+\captionsetup{font=small,labelfont=bf,labelsep=period,justification=raggedright,singlelinecheck=false}
+\setcounter{secnumdepth}{0}
+\renewcommand{\Affilfont}{\small}
+% Em cinza: na cor do texto, o Antes de submeter toma o número por parte da última palavra da linha.
+\renewcommand{\linenumberfont}{\normalfont\tiny\sffamily\color{black!55}}
+
+\newif\ifguias
+\guiastrue
+\definecolor{guia}{HTML}{2B6A8F}
+\newcommand{\falta}[1]{\textcolor{red}{\textbf{[FALTA: #1]}}}
+\newcommand{\confira}[1]{\textcolor{red}{\textbf{[CONFIRA: #1]}}}
+\newcommand{\guia}[2]{\ifguias{\par\smallskip\small\sffamily\color{guia}\leftskip1.2em\noindent\textbf{TRIPOD+AI #1.} #2\par\smallskip}\fi}
+
+\title{\textbf{{{PROJECT_NAME}}}}
+\author[1]{{{AUTHOR}}}
+\author[1]{\falta{coautores, na ordem combinada}}
+\affil[1]{Laboratory of Big Data and Predictive Analytics in Health (LABDAPS), School of Public Health, University of São Paulo, São Paulo, Brazil}
+\date{}
+
+\begin{document}
+\maketitle
+
+\guia{1}{O título diz que é um modelo de predição, se o estudo desenvolve ou avalia o modelo, em que população e para qual desfecho. O nome do projeto entrou como título provisório.}
+
+\noindent\textbf{Corresponding author:} {{AUTHOR}}, \falta{e-mail}. ORCID: \falta{número}.
+
+\noindent\textbf{Keywords:} \falta{de 3 a 6, de preferência termos do MeSH}.
+
+\linenumbers
+\onehalfspacing
+
+\section{Abstract}
+
+\guia{2}{Confira o limite de palavras da revista. O resumo traz a população, o desfecho, quantos participantes e quantos eventos, e a discriminação e a calibração com intervalo de confiança.}
+
+\textbf{Background.} \falta{o problema e a lacuna, em uma ou duas frases}. We aimed to \falta{develop, validate, ou os dois} a model to predict \falta{desfecho} in \falta{população}.
+
+\textbf{Methods.} We used \falta{fonte dos dados}, from \falta{início} to \falta{fim}. We compared \falta{modelos} and evaluated discrimination and calibration in \falta{como os dados de avaliação foram separados}.
+
+\textbf{Results.} Of \falta{N} participants, \falta{n (\%)} had the outcome. The area under the receiver operating characteristic curve (AUROC) of \falta{modelo principal} was \falta{valor (95\% CI)}, and the calibration slope was \falta{valor (95\% CI)}.
+
+\textbf{Conclusions.} \falta{o que esses resultados permitem dizer, e para quem}.
+
+\section{Introduction}
+
+\guia{3a}{O problema clínico, se o modelo é diagnóstico ou prognóstico, por que ele é necessário e quais modelos já existem.}
+
+\falta{primeiro parágrafo: o problema e o tamanho dele}
+
+\guia{3b, 3c}{Para quem o modelo serve, em que ponto do cuidado entra e quem vai usá-lo. As desigualdades já conhecidas entre grupos da população.}
+
+\falta{segundo parágrafo: os modelos que existem e o que falta neles}
+
+\guia{4}{O objetivo, dizendo se é desenvolver, validar ou as duas coisas.}
+
+Our objective was to \falta{develop, validate, ou os dois} a prediction model for \falta{desfecho, com o prazo} in \falta{população}. We report this study according to the TRIPOD+AI statement \citep{collins2024tripod}.
+
+\section{Methods}
+
+\subsection{Data source and participants}
+
+\guia{5a, 5b, 6a, 6b, 6c}{De onde vieram os dados e o quanto representam a população, as datas de início e fim, o tipo de serviço e os lugares, quem podia entrar, e os tratamentos recebidos, se forem relevantes.}
+
+We used data from \falta{fonte}, collected from \falta{data de início} to \falta{data de fim} in \falta{tipo de serviço, número de centros e lugares}. We included \falta{critérios de inclusão} and excluded \falta{critérios de exclusão}.
+
+\subsection{Outcome}
+
+\guia{8a, 8b, 8c}{O que é o desfecho, em que prazo, como e quando foi medido e por que foi escolhido. Se depende de julgamento, quem julgou, e se essa pessoa conhecia os preditores.}
+
+The outcome was \falta{definição, com o prazo}, assessed \falta{como e quando}.
+
+\subsection{Predictors}
+
+\guia{9a, 9b, 9c}{De onde saiu a lista inicial, se houve seleção antes de montar o modelo, e como e quando cada preditor foi medido.}
+
+We considered \falta{número} candidate predictors, chosen from \falta{literatura, modelos anteriores ou todos os disponíveis}. Table~\ref{tab:predictors} defines each one.
+
+\subsection{Sample size}
+
+\guia{10}{Como se chegou ao tamanho da amostra, separado para desenvolver e avaliar, e por que ele basta.}
+
+The development data had \falta{participantes e eventos}. We compared these numbers with the minimum sample size proposed by Riley and colleagues \citep{riley2020sample}: \falta{resultado da conta}.
+
+\subsection{Data preparation and missing data}
+
+\guia{7, 11}{O preparo e a checagem dos dados, e se foram iguais entre os grupos. O que foi feito com os dados ausentes e por que algum dado ficou de fora.}
+
+\falta{preparo e checagem dos dados}. Missing values were \falta{o que foi feito, e por quê}.
+
+\subsection{Model development}
+
+\guia{12a, 12b, 12c, 13, 15}{Como os dados foram divididos, como os preditores entraram, o tipo de modelo e o motivo, o ajuste de hiperparâmetros, a validação interna, o que foi feito com o desbalanceamento, e o que o modelo devolve.}
+
+We compared \falta{modelos, do mais simples ao mais complexo}. Hyperparameters were tuned with \falta{método}, on the development data only (Table~\ref{tab:hyperparameters}).
+
+\subsection{Performance measures}
+
+\guia{12d, 12e, 12f, 12g, 16}{As medidas e o porquê, a variação entre hospitais ou regiões, se o modelo foi recalibrado, como as predições foram calculadas, e o que muda entre os dados de desenvolvimento e de avaliação.}
+
+We assessed discrimination with the AUROC, and calibration with the calibration slope, calibration-in-the-large and calibration plots \citep{vancalster2019calibration}. The 95\% confidence intervals come from \falta{método e número de reamostras}.
+
+\subsection{Fairness}
+
+\guia{14}{O que foi feito para o modelo ser justo entre grupos, e por quê.}
+
+We report performance separately for groups defined by \falta{sexo, idade, raça ou cor, região}.
+
+\subsection{Ethics}
+
+\guia{17}{O comitê que aprovou e como foi o consentimento, ou a dispensa dele. Fique com uma das duas frases. Para dado público e para dado de hospital a regra é diferente: confirme com o CEP antes de escrever.}
+
+\confira{se passou pelo CEP} The study was approved by the Research Ethics Committee of \falta{instituição} (CAAE \falta{número}), and informed consent was \falta{obtained, ou waived}.
+
+\confira{se usou só dado público} The study used publicly available data that do not identify individuals, and \falta{o que o CEP orientou, com a resolução citada}.
+
+\section{Results}
+
+\subsection{Participants}
+
+\guia{20a, 20b, 20c, 21}{O caminho até a análise, quantos tiveram o desfecho e o tempo de seguimento, as características por fonte de dados, e quantos participantes e eventos entraram em cada análise. Um diagrama ajuda.}
+
+Of \falta{N} people assessed, \falta{N} were included and \falta{n (\%)} had the outcome (Table~\ref{tab:participants}).
+
+\input{tables/participants}
+
+\subsection{Model performance}
+
+\guia{22, 23a, 23b, 24}{O modelo completo, para outra pessoa conseguir usar. O desempenho com intervalo de confiança, também nos subgrupos, e a variação entre centros, se foi examinada.}
+
+Table~\ref{tab:performance} shows the performance of each model in the evaluation data, and Figure~\ref{fig:calibration} the calibration of \falta{modelo principal}. \falta{o achado principal, em uma frase}
+
+\input{tables/performance}
+\input{figures/calibration}
+
+\section{Discussion}
+
+\guia{25}{O que os resultados significam no conjunto, também quanto à justiça entre grupos, à luz do objetivo e de outros estudos.}
+
+\falta{primeiro parágrafo: o que o estudo encontrou}
+
+\falta{segundo parágrafo: comparação com outros estudos}
+
+\guia{26}{Cada limitação com o que ela pode ter causado em viés, incerteza e generalização.}
+
+\falta{limitações}
+
+\guia{27a, 27b, 27c}{No uso real, o que fazer quando um dado falta, que preparo precisa ter quem usa, e os próximos passos.}
+
+\falta{uso na prática e próximos passos}
+
+\section{Conclusions}
+
+\falta{uma ou duas frases que os resultados sustentam}
+
+\section{Declarations}
+
+\textbf{Author contributions (CRediT).} {{AUTHOR}}: \falta{papéis, com os nomes do CRediT}. \falta{papéis de cada coautor}
+
+\guia{18a, 18b}{Quem financiou e que papel teve, e os vínculos de cada autor. As duas frases de financiamento são as que a CAPES e a FAPESP pedem: fique com a que vale.}
+
+\textbf{Funding.} \confira{se teve CAPES} This study was financed in part by the Coordenação de Aperfeiçoamento de Pessoal de Nível Superior - Brasil (CAPES) - Finance Code 001. \confira{se teve FAPESP} This study was financed, in part, by the São Paulo Research Foundation (FAPESP), Brasil. Process Number \#\falta{aaaa/nnnnn-d}. \confira{com o que foi combinado} The funders had no role in the study design, analysis, writing or decision to submit.
+
+\textbf{Competing interests.} \confira{com cada autor} The authors declare no competing interests.
+
+\guia{18c, 18d, 19}{Onde está o protocolo e o registro, ou a frase dizendo que não houve. Como pacientes e público participaram, ou a frase dizendo que não participaram.}
+
+\textbf{Protocol and registration.} \falta{endereço do protocolo e número do registro} \confira{se não houve} A protocol was not prepared, and the study was not registered.
+
+\textbf{Patient and public involvement.} \confira{se não participaram} Patients and the public were not involved in the design, conduct or reporting of this study.
+
+\guia{18e, 18f}{Onde estão os dados e o código, e em que condições.}
+
+\textbf{Data availability.} \falta{onde estão os dados, ou por que não podem ser abertos}
+
+\textbf{Code availability.} The analysis code is available at \falta{endereço do repositório}.
+
+\textbf{Use of artificial intelligence.} \confira{se usou} During the preparation of this work the authors used \falta{ferramenta e versão} to \falta{para quê}. After using this tool, the authors reviewed and edited the content as needed and take full responsibility for the content of the article.
+
+\textbf{Acknowledgements.} \falta{se houver}
+
+\nolinenumbers
+\singlespacing
+\bibliographystyle{vancouver}
+\bibliography{references}
+
+\input{supplement}
+
+\end{document}
