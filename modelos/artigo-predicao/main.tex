@@ -32,6 +32,8 @@
 \pgfplotsset{compat=1.18}
 \captionsetup{font=small,labelfont=bf,labelsep=period,justification=raggedright,singlelinecheck=false}
 \setcounter{secnumdepth}{0}
+% Folga para quebrar a linha: sem ela, as marcas em negrito passam da margem com alguns nomes de autor.
+\setlength{\emergencystretch}{2em}
 \renewcommand{\Affilfont}{\small}
 % Em cinza: na cor do texto, o Antes de submeter toma o número por parte da última palavra da linha.
 \renewcommand{\linenumberfont}{\normalfont\tiny\sffamily\color{black!55}}
