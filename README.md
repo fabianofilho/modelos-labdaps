@@ -4,7 +4,7 @@ O que aparece no grupo LABDAPS de "Novo projeto", no editor [IA.med TeX](https:/
 
 | Modelo | Para quê |
 |---|---|
-| [`artigo-predicao`](modelos/artigo-predicao) | Artigo em inglês que desenvolve ou avalia um modelo de predição em saúde, com o TRIPOD+AI seção por seção |
+| [`artigo-predicao`](modelos/artigo-predicao) | Artigo em inglês que desenvolve ou avalia um modelo de predição em saúde, para desfecho binário, com o TRIPOD+AI seção por seção |
 
 Também funciona fora do editor: baixe a pasta, troque os marcadores `{{PROJECT_NAME}}` e `{{AUTHOR}}` e compile o `main.tex` com pdfLaTeX.
 

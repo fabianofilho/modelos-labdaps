@@ -1,6 +1,6 @@
 {
   "name": "Artigo de modelo de predição",
-  "description": "Em inglês, no formato dos artigos do laboratório, com o TRIPOD+AI seção por seção e orientações em português.",
+  "description": "Em inglês, para desfecho binário, com o TRIPOD+AI seção por seção e orientações em português.",
   "order": 1,
   "category": "Journals"
 }
