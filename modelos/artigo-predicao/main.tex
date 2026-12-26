@@ -5,8 +5,10 @@
 %    Os dois saem em vermelho no PDF. Antes de submeter, procure por FALTA e CONFIRA: não pode sobrar nenhum.
 % 2. \guia{itens}{texto} é uma orientação, com o número dos itens do TRIPOD+AI. Apague cada uma depois de usar.
 %    Para ver o PDF sem elas, troque \guiastrue por \guiasfalse, logo abaixo.
-% 3. A aba Diretriz do editor confere os mesmos itens, um por um, e guarda o trecho que responde a cada um.
-% 4. As frases em inglês sem marca são as que se repetem nos artigos. Confira se valem para o seu estudo.
+% 3. A aba Diretriz do IA.med TeX confere os mesmos itens, um por um, e guarda o trecho que responde a cada um.
+% 4. Nada que afirme algo sobre o seu estudo fica sem uma das duas marcas. O inglês sem marca só liga uma parte à outra.
+% 5. O modelo é para desfecho binário (teve ou não teve). Se o seu estudo só desenvolve, pule os itens 12f, 12g, 20c e 24;
+%    se só avalia um modelo que já existe, pule 9a, 12a, 12b, 12c, 15, 22, 27a e 27b.
 \documentclass[11pt,a4paper]{article}
 
 \usepackage[T1]{fontenc}
@@ -35,7 +37,7 @@
 % Folga para quebrar a linha: sem ela, as marcas em negrito passam da margem com alguns nomes de autor.
 \setlength{\emergencystretch}{2em}
 \renewcommand{\Affilfont}{\small}
-% Em cinza: na cor do texto, o Antes de submeter toma o número por parte da última palavra da linha.
+% Em cinza: na cor do texto, o conferidor do IA.med TeX toma o número por parte da última palavra da linha.
 \renewcommand{\linenumberfont}{\normalfont\tiny\sffamily\color{black!55}}
 
 \newif\ifguias
@@ -47,7 +49,7 @@
 
 \title{\textbf{{{PROJECT_NAME}}}}
 \author[1]{{{AUTHOR}}}
-\author[1]{\falta{coautores, na ordem combinada}}
+\author[1]{\falta{coautores, na ordem e com a afiliação de cada um}}
 \affil[1]{Laboratory of Big Data and Predictive Analytics in Health (LABDAPS), School of Public Health, University of São Paulo, São Paulo, Brazil}
 \date{}
 
@@ -65,15 +67,17 @@
 
 \section{Abstract}
 
-\guia{2}{Confira o limite de palavras da revista. O resumo traz a população, o desfecho, quantos participantes e quantos eventos, e a discriminação e a calibração com intervalo de confiança.}
+\guia{2}{Confira o limite de palavras da revista. O resumo traz a população, o desfecho com o prazo, quantos participantes e quantos eventos, os preditores do modelo final, a discriminação e a calibração com intervalo de confiança, e o número do registro.}
 
-\textbf{Background.} \falta{o problema e a lacuna, em uma ou duas frases}. We aimed to \falta{develop, validate, ou os dois} a model to predict \falta{desfecho} in \falta{população}.
+\textbf{Background.} \falta{o problema e a lacuna, em uma ou duas frases}. We aimed to \falta{develop, validate, ou os dois} a model to predict \falta{desfecho, com o prazo} in \falta{população}.
 
-\textbf{Methods.} We used \falta{fonte dos dados}, from \falta{início} to \falta{fim}. We compared \falta{modelos} and evaluated discrimination and calibration in \falta{como os dados de avaliação foram separados}.
+\textbf{Methods.} We used \falta{fonte dos dados}, from \falta{início} to \falta{fim}. \confira{se comparou modelos} We compared \falta{modelos}. \confira{as medidas} We evaluated discrimination and calibration in \falta{dados separados, bootstrap ou validação cruzada}.
 
-\textbf{Results.} Of \falta{N} participants, \falta{n (\%)} had the outcome. The area under the receiver operating characteristic curve (AUROC) of \falta{modelo principal} was \falta{valor (95\% CI)}, and the calibration slope was \falta{valor (95\% CI)}.
+\textbf{Results.} Of \falta{N} participants, \falta{n (\%)} had the outcome. The final model used \falta{preditores, em poucas palavras}. \confira{as medidas} The area under the receiver operating characteristic curve (AUROC) of \falta{modelo principal} was \falta{valor (95\% CI)}, and the calibration slope was \falta{valor (95\% CI)}.
 
 \textbf{Conclusions.} \falta{o que esses resultados permitem dizer, e para quem}.
+
+\textbf{Registration.} \falta{número e nome do registro, ou que o estudo não foi registrado}.
 
 \section{Introduction}
 
@@ -81,13 +85,15 @@
 
 \falta{primeiro parágrafo: o problema e o tamanho dele}
 
+\falta{segundo parágrafo: os modelos que existem e o que falta neles}
+
 \guia{3b, 3c}{Para quem o modelo serve, em que ponto do cuidado entra e quem vai usá-lo. As desigualdades já conhecidas entre grupos da população.}
 
-\falta{segundo parágrafo: os modelos que existem e o que falta neles}
+\falta{terceiro parágrafo: para quem o modelo serve, em que ponto do cuidado, quem vai usá-lo, e as desigualdades conhecidas no tema}
 
 \guia{4}{O objetivo, dizendo se é desenvolver, validar ou as duas coisas.}
 
-Our objective was to \falta{develop, validate, ou os dois} a prediction model for \falta{desfecho, com o prazo} in \falta{população}. We report this study according to the TRIPOD+AI statement \citep{collins2024tripod}.
+Our objective was to \falta{develop, validate, ou os dois} a prediction model for \falta{desfecho, com o prazo} in \falta{população}. \confira{se preencheu a diretriz} We report this study according to the TRIPOD+AI statement \citep{collins2024tripod}.
 
 \section{Methods}
 
@@ -105,15 +111,17 @@ The outcome was \falta{definição, com o prazo}, assessed \falta{como e quando}
 
 \subsection{Predictors}
 
-\guia{9a, 9b, 9c}{De onde saiu a lista inicial, se houve seleção antes de montar o modelo, e como e quando cada preditor foi medido.}
+\guia{9a, 9b, 9c}{De onde saiu a lista inicial, se houve seleção antes de montar o modelo, como e quando cada preditor foi medido, e quem avaliou os que dependem de julgamento.}
 
 We considered \falta{número} candidate predictors, chosen from \falta{literatura, modelos anteriores ou todos os disponíveis}. Table~\ref{tab:predictors} defines each one.
 
 \subsection{Sample size}
 
-\guia{10}{Como se chegou ao tamanho da amostra, separado para desenvolver e avaliar, e por que ele basta.}
+\guia{10}{Como se chegou ao tamanho da amostra, separado para desenvolver e avaliar, e por que ele basta. A conta para desenvolver usa o número de parâmetros candidatos, que é maior que o de preditores quando há categorias.}
 
-The development data had \falta{participantes e eventos}. We compared these numbers with the minimum sample size proposed by Riley and colleagues \citep{riley2020sample}: \falta{resultado da conta}.
+\confira{se desenvolveu o modelo} The development data included \falta{participantes e eventos}. The minimum sample size, calculated with the criteria of Riley and colleagues for developing a model \citep{riley2020sample}, was \falta{resultado da conta}.
+
+\confira{se avaliou em outros dados} The evaluation data included \falta{participantes e eventos}. The minimum sample size, calculated with the criteria for evaluating a model \citep{riley2024evaluation}, was \falta{resultado da conta}.
 
 \subsection{Data preparation and missing data}
 
@@ -123,21 +131,27 @@ The development data had \falta{participantes e eventos}. We compared these numb
 
 \subsection{Model development}
 
-\guia{12a, 12b, 12c, 13, 15}{Como os dados foram divididos, como os preditores entraram, o tipo de modelo e o motivo, o ajuste de hiperparâmetros, a validação interna, o que foi feito com o desbalanceamento, e o que o modelo devolve.}
+\guia{12a, 12b, 12c}{Como os dados foram usados. Dividir uma base ao acaso desperdiça dados e não mostra que o modelo serve em outro lugar; bootstrap e validação cruzada usam todos. Depois, como os preditores entraram, o tipo de modelo e o motivo, o ajuste de hiperparâmetros e a validação interna.}
 
-We compared \falta{modelos, do mais simples ao mais complexo}. Hyperparameters were tuned with \falta{método}, on the development data only (Table~\ref{tab:hyperparameters}).
+\falta{como os dados foram usados para desenvolver e para avaliar}. Predictors were entered as \falta{forma, escala e categorias}. \confira{se comparou modelos} We compared \falta{modelos, do mais simples ao mais complexo}, because \falta{motivo}. \confira{se houve ajuste, e sem dado de avaliação} Hyperparameters were tuned with \falta{método}, on the development data only (Table~\ref{tab:hyperparameters}). Internal validation used \falta{bootstrap, validação cruzada ou outro método}.
+
+\guia{13, 15}{Se corrigiu o desbalanceamento: por que, como, e como o modelo foi recalibrado depois. O que o modelo devolve, probabilidade ou classe, e como o ponto de corte foi escolhido.}
+
+\confira{se corrigiu o desbalanceamento} Class imbalance was handled with \falta{método, motivo e recalibração}. The model returns \falta{a probabilidade, ou a classe, com o ponto de corte e o motivo dele}.
 
 \subsection{Performance measures}
 
-\guia{12d, 12e, 12f, 12g, 16}{As medidas e o porquê, a variação entre hospitais ou regiões, se o modelo foi recalibrado, como as predições foram calculadas, e o que muda entre os dados de desenvolvimento e de avaliação.}
+\guia{12d, 12e, 12f, 12g, 16}{As medidas e o porquê, com a utilidade clínica (curva de decisão) se o modelo orienta uma decisão. A variação entre hospitais ou regiões, se o modelo foi recalibrado, como as predições foram calculadas, e o que muda entre os dados de desenvolvimento e de avaliação.}
 
-We assessed discrimination with the AUROC, and calibration with the calibration slope, calibration-in-the-large and calibration plots \citep{vancalster2019calibration}. The 95\% confidence intervals come from \falta{método e número de reamostras}.
+\confira{as medidas} We assessed discrimination with the area under the receiver operating characteristic curve (AUROC), calibration with calibration plots, the calibration slope and the calibration intercept \citep{vancalster2019calibration}, and overall performance with the Brier score. The 95\% confidence intervals were obtained by \falta{método e número de reamostras}.
+
+\confira{se avaliou em outros dados} The evaluation data differed from the development data in \falta{serviço, critérios, desfecho ou preditores}.
 
 \subsection{Fairness}
 
-\guia{14}{O que foi feito para o modelo ser justo entre grupos, e por quê.}
+\guia{14}{O que foi feito para o modelo ser justo entre grupos, e por quê. Mostrar o desempenho em cada grupo é o item 23a.}
 
-We report performance separately for groups defined by \falta{sexo, idade, raça ou cor, região}.
+\falta{o que foi feito para o modelo ser justo entre grupos, e por quê, ou que nada foi feito}. \confira{se analisou por grupo} We report performance separately for groups defined by \falta{sexo, idade, raça ou cor, região}.
 
 \subsection{Ethics}
 
@@ -151,9 +165,9 @@ We report performance separately for groups defined by \falta{sexo, idade, raça
 
 \subsection{Participants}
 
-\guia{20a, 20b, 20c, 21}{O caminho até a análise, quantos tiveram o desfecho e o tempo de seguimento, as características por fonte de dados, e quantos participantes e eventos entraram em cada análise. Um diagrama ajuda.}
+\guia{20a, 20b, 20c, 21}{O fluxo de participantes até a análise, quantos tiveram o desfecho e o tempo de seguimento, as características por fonte de dados, e quantos participantes e eventos entraram em cada análise. Um diagrama ajuda.}
 
-Of \falta{N} people assessed, \falta{N} were included and \falta{n (\%)} had the outcome (Table~\ref{tab:participants}).
+Of \falta{N} people assessed, \falta{N} were included, of whom \falta{n (\%)} had the outcome (Table~\ref{tab:participants}).
 
 \input{tables/participants}
 
@@ -161,7 +175,7 @@ Of \falta{N} people assessed, \falta{N} were included and \falta{n (\%)} had the
 
 \guia{22, 23a, 23b, 24}{O modelo completo, para outra pessoa conseguir usar. O desempenho com intervalo de confiança, também nos subgrupos, e a variação entre centros, se foi examinada.}
 
-Table~\ref{tab:performance} shows the performance of each model in the evaluation data, and Figure~\ref{fig:calibration} the calibration of \falta{modelo principal}. \falta{o achado principal, em uma frase}
+Table~\ref{tab:performance} shows the performance, and Figure~\ref{fig:calibration} the calibration of \falta{modelo principal}. \falta{o achado principal, em uma frase}. The full model is available at \falta{equação, código ou arquivo, e em que condições}.
 
 \input{tables/performance}
 \input{figures/calibration}
@@ -190,9 +204,9 @@ Table~\ref{tab:performance} shows the performance of each model in the evaluatio
 
 \textbf{Author contributions (CRediT).} {{AUTHOR}}: \falta{papéis, com os nomes do CRediT}. \falta{papéis de cada coautor}
 
-\guia{18a, 18b}{Quem financiou e que papel teve, e os vínculos de cada autor. As duas frases de financiamento são as que a CAPES e a FAPESP pedem: fique com a que vale.}
+\guia{18a, 18b}{Quem financiou e que papel teve, e os vínculos de cada autor. As duas frases de financiamento são as que a CAPES e a FAPESP pedem: fique com a que vale, ou escreva a do seu financiador.}
 
-\textbf{Funding.} \confira{se teve CAPES} This study was financed in part by the Coordenação de Aperfeiçoamento de Pessoal de Nível Superior - Brasil (CAPES) - Finance Code 001. \confira{se teve FAPESP} This study was financed, in part, by the São Paulo Research Foundation (FAPESP), Brasil. Process Number \#\falta{aaaa/nnnnn-d}. \confira{com o que foi combinado} The funders had no role in the study design, analysis, writing or decision to submit.
+\textbf{Funding.} \confira{se teve CAPES} This study was financed in part by the Coordenação de Aperfeiçoamento de Pessoal de Nível Superior - Brasil (CAPES) - Finance Code 001. \confira{se teve FAPESP} This study was financed, in part, by the São Paulo Research Foundation (FAPESP), Brasil. Process Number \#\falta{aaaa/nnnnn-d}. \confira{se não teve} This study received no specific funding. \confira{com o que foi combinado} The funders had no role in the study design, data analysis, writing of the manuscript, or the decision to submit.
 
 \textbf{Competing interests.} \confira{com cada autor} The authors declare no competing interests.
 
